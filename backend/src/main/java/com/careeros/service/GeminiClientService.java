@@ -76,9 +76,10 @@ public class GeminiClientService {
         );
 
         try {
+            String apiKey = appProperties.getGemini().getApiKey().trim();
             String rawResponse = restClient.post()
-                    .uri(url)
-                    .header("x-goog-api-key", appProperties.getGemini().getApiKey())
+                    .uri(url + "?key={key}", apiKey)
+                    .header("x-goog-api-key", apiKey)
                     .contentType(MediaType.APPLICATION_JSON)
                     .body(body)
                     .retrieve()
@@ -110,7 +111,7 @@ public class GeminiClientService {
                     "Gemini API rejected the request (HTTP " + ex.getStatusCode().value() + "). Verify GEMINI_API_KEY and model."
             );
         } catch (RestClientException ex) {
-            log.warn("Gemini API unreachable: {}", ex.getMessage());
+            log.warn("Gemini API unreachable: {}", ex.getClass().getSimpleName());
             throw new AiServiceException(
                     HttpStatus.BAD_GATEWAY,
                     "Unable to reach Gemini API. Verify network access and GEMINI_API_KEY."
