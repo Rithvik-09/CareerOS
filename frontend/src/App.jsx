@@ -5,6 +5,12 @@ import { NAV_MODULES } from './data/navigation';
 import { DashboardOverview } from './modules/dashboard/DashboardOverview';
 import { CareerDiscovery } from './modules/discovery/CareerDiscovery';
 import { PlaceholderModule } from './modules/PlaceholderModule';
+import { SkillGapAnalyzer } from './modules/skillgap/SkillGapAnalyzer';
+import { Roadmap } from './modules/roadmap/Roadmap';
+import { ProjectIdeas } from './modules/projects/ProjectIdeas';
+import { CareerAgent } from './modules/agent/CareerAgent';
+import { ProfessionalIdentity } from './modules/identity/ProfessionalIdentity';
+import { OpportunityMatcher } from './modules/opportunities/OpportunityMatcher';
 import { getHealth } from './services/apiClient';
 import { loadCareerState, saveCareerState } from './services/storage';
 
@@ -61,6 +67,45 @@ function App() {
     });
   }, []);
 
+  const handleToggleTask = useCallback((taskId) => {
+    setCareerState((prev) => {
+      const progress = { ...(prev.roadmapProgress || {}) };
+      progress[taskId] = !progress[taskId];
+      const next = { ...prev, roadmapProgress: progress };
+      saveCareerState(next);
+      return next;
+    });
+  }, []);
+
+  const handleAddProject = useCallback((project) => {
+    setCareerState((prev) => {
+      const list = prev.portfolioProjects || [];
+      if (list.some((p) => p.id === project.id)) return prev;
+      const next = { ...prev, portfolioProjects: [...list, project] };
+      saveCareerState(next);
+      return next;
+    });
+  }, []);
+
+  const handleRemoveProject = useCallback((projectId) => {
+    setCareerState((prev) => {
+      const next = {
+        ...prev,
+        portfolioProjects: (prev.portfolioProjects || []).filter((p) => p.id !== projectId),
+      };
+      saveCareerState(next);
+      return next;
+    });
+  }, []);
+
+  const handleSaveProfile = useCallback((fields) => {
+    setCareerState((prev) => {
+      const next = { ...prev, profile: { ...prev.profile, ...fields } };
+      saveCareerState(next);
+      return next;
+    });
+  }, []);
+
   const checkBackendHealth = useCallback(async () => {
     setHealthState((prev) => ({ ...prev, loading: true, error: null }));
     try {
@@ -99,6 +144,65 @@ function App() {
           selectedCareer={careerState.selectedCareer}
           onSaveDiscovery={handleSaveDiscovery}
           onSelectTargetCareer={handleSelectTargetCareer}
+        />
+      );
+    }
+
+    const career = careerState.selectedCareer;
+    const skills = careerState.profile.skills || [];
+    const goToDiscovery = () => handleSelectModule('discovery');
+
+    if (activeModule.id === 'skill-gap') {
+      return (
+        <SkillGapAnalyzer
+          career={career}
+          skills={skills}
+          onGoDiscovery={goToDiscovery}
+          onGoRoadmap={() => handleSelectModule('roadmap')}
+        />
+      );
+    }
+    if (activeModule.id === 'roadmap') {
+      return (
+        <Roadmap
+          career={career}
+          skills={skills}
+          progress={careerState.roadmapProgress || {}}
+          onToggleTask={handleToggleTask}
+          onGoDiscovery={goToDiscovery}
+        />
+      );
+    }
+    if (activeModule.id === 'projects') {
+      return (
+        <ProjectIdeas
+          career={career}
+          skills={skills}
+          portfolio={careerState.portfolioProjects || []}
+          onAddProject={handleAddProject}
+          onGoDiscovery={goToDiscovery}
+        />
+      );
+    }
+    if (activeModule.id === 'agent') {
+      return <CareerAgent career={career} skills={skills} goal={careerState.profile.goals} />;
+    }
+    if (activeModule.id === 'identity') {
+      return (
+        <ProfessionalIdentity
+          profile={careerState.profile}
+          portfolio={careerState.portfolioProjects || []}
+          onSaveProfile={handleSaveProfile}
+          onRemoveProject={handleRemoveProject}
+        />
+      );
+    }
+    if (activeModule.id === 'opportunities') {
+      return (
+        <OpportunityMatcher
+          career={career}
+          interests={careerState.profile.interests || []}
+          goal={careerState.profile.goals}
         />
       );
     }

@@ -43,3 +43,10 @@ export function discoverCareers(payload) {
     body: JSON.stringify(payload),
   });
 }
+
+export function askCareerAgent(payload) {
+  return requestJson('/api/ai/agent', {
+    method: 'POST',
+    body: JSON.stringify(payload),
+  });
+}

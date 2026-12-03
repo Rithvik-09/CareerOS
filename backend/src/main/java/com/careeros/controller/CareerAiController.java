@@ -1,7 +1,10 @@
 package com.careeros.controller;
 
+import com.careeros.dto.AgentRequest;
+import com.careeros.dto.AgentResponse;
 import com.careeros.dto.CareerDiscoveryRequest;
 import com.careeros.dto.CareerDiscoveryResponse;
+import com.careeros.service.CareerAgentService;
 import com.careeros.service.CareerDiscoveryService;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
@@ -19,8 +22,19 @@ public class CareerAiController {
 
     private final CareerDiscoveryService careerDiscoveryService;
 
-    public CareerAiController(CareerDiscoveryService careerDiscoveryService) {
+    private final CareerAgentService careerAgentService;
+
+    public CareerAiController(
+            CareerDiscoveryService careerDiscoveryService,
+            CareerAgentService careerAgentService
+    ) {
         this.careerDiscoveryService = careerDiscoveryService;
+        this.careerAgentService = careerAgentService;
+    }
+
+    @PostMapping("/agent")
+    public ResponseEntity<AgentResponse> askAgent(@Valid @RequestBody AgentRequest request) {
+        return ResponseEntity.ok(careerAgentService.ask(request));
     }
 
     @PostMapping("/discover")

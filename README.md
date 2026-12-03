@@ -39,3 +39,6 @@ The image builds the frontend and serves it from Spring Boot, so UI and API shar
 ## Quality
 - Backend: JUnit/MockMvc tests (`mvn verify`), validated DTOs, global exception handler, API key kept server-side.
 - CI: GitHub Actions runs frontend lint + build and backend tests on every push.
+
+## Modules
+Dashboard, Career Discovery (Gemini + curated fallback), Skill Gap Analyzer, 30-Day Roadmap (saved progress), Project Ideas, AI Career Agent (`POST /api/ai/agent`, Gemini + curated fallback), Professional Identity (validated profile + portfolio), and Opportunity Matcher (links to real portals, not job listings).

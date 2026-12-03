@@ -989,3 +989,20 @@ button {
     grid-template-columns: 1fr;
   }
 }
+
+/* ---- Modules: skill gap, roadmap, agent, identity ---- */
+.progress-track { height: 10px; background: var(--bg-subtle); border-radius: 999px; overflow: hidden; }
+.progress-fill { height: 100%; background: var(--accent); border-radius: 999px; transition: width 0.3s ease; }
+.task-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.task-item label { display: flex; gap: 10px; align-items: flex-start; cursor: pointer; }
+.task-item input[type='checkbox'] { margin-top: 4px; width: 16px; height: 16px; }
+.task-done { text-decoration: line-through; color: var(--text-muted); }
+.chat-log { display: grid; gap: 10px; min-height: 160px; max-height: 420px; overflow-y: auto; margin-bottom: 12px; }
+.chat-msg { padding: 10px 14px; border-radius: var(--radius-md); max-width: 85%; white-space: pre-wrap; }
+.chat-msg p { margin: 0 0 4px; }
+.chat-user { background: var(--accent-soft); border: 1px solid var(--accent-border); justify-self: end; }
+.chat-agent { background: var(--bg-subtle); border: 1px solid var(--border); justify-self: start; }
+.chat-form { display: flex; gap: 8px; }
+.chat-form .form-input { flex: 1; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+a.btn { text-decoration: none; }
