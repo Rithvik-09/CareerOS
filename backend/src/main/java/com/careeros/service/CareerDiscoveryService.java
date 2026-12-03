@@ -69,7 +69,12 @@ public class CareerDiscoveryService {
 
     public CareerDiscoveryResponse discoverCareers(CareerDiscoveryRequest request) {
         if (geminiClientService.isConfigured()) {
-            return discoverWithGemini(request);
+            try {
+                return discoverWithGemini(request);
+            } catch (AiServiceException ex) {
+                // Gemini unavailable or key invalid: degrade to the transparent curated matcher.
+                return discoverWithCuratedFallback(request);
+            }
         }
         return discoverWithCuratedFallback(request);
     }

@@ -13,6 +13,9 @@ import org.springframework.http.client.SimpleClientHttpRequestFactory;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestClient;
 import org.springframework.web.client.RestClientException;
+import org.springframework.web.client.RestClientResponseException;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Backend-only client for calling the Google Gemini REST API.
@@ -21,6 +24,7 @@ import org.springframework.web.client.RestClientException;
 @Service
 public class GeminiClientService {
 
+    private static final Logger log = LoggerFactory.getLogger(GeminiClientService.class);
     private static final String GEMINI_BASE_URL = "https://generativelanguage.googleapis.com/v1beta/models/";
 
     private final AppProperties appProperties;
@@ -99,7 +103,14 @@ public class GeminiClientService {
             return objectMapper.readValue(jsonText, targetType);
         } catch (AiServiceException ex) {
             throw ex;
+        } catch (RestClientResponseException ex) {
+            log.warn("Gemini API returned HTTP {}: {}", ex.getStatusCode().value(), ex.getResponseBodyAsString());
+            throw new AiServiceException(
+                    HttpStatus.BAD_GATEWAY,
+                    "Gemini API rejected the request (HTTP " + ex.getStatusCode().value() + "). Verify GEMINI_API_KEY and model."
+            );
         } catch (RestClientException ex) {
+            log.warn("Gemini API unreachable: {}", ex.getMessage());
             throw new AiServiceException(
                     HttpStatus.BAD_GATEWAY,
                     "Unable to reach Gemini API. Verify network access and GEMINI_API_KEY."
