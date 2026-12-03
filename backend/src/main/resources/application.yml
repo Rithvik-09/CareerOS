@@ -1,0 +1,13 @@
+spring:
+  application:
+    name: CareerOS
+
+server:
+  port: ${PORT:${SERVER_PORT:8080}}
+
+careeros:
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGIN:http://localhost:5173}
+  gemini:
+    api-key: ${GEMINI_API_KEY:}
+    model: ${GEMINI_MODEL:gemini-2.5-flash}

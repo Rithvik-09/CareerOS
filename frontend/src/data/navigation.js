@@ -1,0 +1,88 @@
+import {
+  Bot,
+  Briefcase,
+  Compass,
+  FolderGit2,
+  LayoutDashboard,
+  Map,
+  Target,
+  UserCheck,
+} from 'lucide-react';
+
+/**
+ * Navigation order aligns with the CareerOS MVP build sequence.
+ */
+export const NAV_MODULES = [
+  {
+    id: 'dashboard',
+    label: 'Dashboard',
+    shortLabel: 'Overview',
+    description: 'System readiness, profile summary, and active career workspace.',
+    icon: LayoutDashboard,
+    phase: 'Phase 1 Ready',
+    ready: true,
+  },
+  {
+    id: 'discovery',
+    label: 'Career Discovery',
+    shortLabel: 'Discover',
+    description: 'Collect interests, current skills, and goals to match three career paths.',
+    icon: Compass,
+    phase: 'Active',
+    ready: true,
+  },
+  {
+    id: 'skill-gap',
+    label: 'Skill Gap Analyzer',
+    shortLabel: 'Skill Gaps',
+    description: 'Compare your current skills against target roles and compute readiness.',
+    icon: Target,
+    phase: 'Step 3',
+    ready: false,
+  },
+  {
+    id: 'roadmap',
+    label: '30-Day Roadmap',
+    shortLabel: 'Roadmap',
+    description: 'Daily learning tasks, milestones, and progress tracking.',
+    icon: Map,
+    phase: 'Step 4',
+    ready: false,
+  },
+  {
+    id: 'projects',
+    label: 'Project Ideas',
+    shortLabel: 'Projects',
+    description: 'Gap-targeted project recommendations with difficulty, stack, and milestones.',
+    icon: FolderGit2,
+    phase: 'Step 5',
+    ready: false,
+  },
+  {
+    id: 'agent',
+    label: 'AI Career Agent',
+    shortLabel: 'AI Agent',
+    description: 'Context-aware career Q&A with next-action recommendations.',
+    icon: Bot,
+    phase: 'Step 6',
+    ready: false,
+  },
+  {
+    id: 'identity',
+    label: 'Professional Identity',
+    shortLabel: 'Identity',
+    description: 'Student profile, GitHub/LinkedIn links, and portfolio showcase.',
+    icon: UserCheck,
+    phase: 'Step 7',
+    ready: false,
+  },
+  {
+    id: 'opportunities',
+    label: 'Opportunity Matcher',
+    shortLabel: 'Opportunities',
+    description: 'Verifiable hackathon/open-source portals and clearly labeled sample listings.',
+    icon: Briefcase,
+    phase: 'Step 7',
+    ready: false,
+  },
+];
